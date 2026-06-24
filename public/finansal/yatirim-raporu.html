@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Finansal projeksiyon | Healphia</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,sans-serif;color:#1a1a1a;font-size:11.5px;background:#fff;}
+.page{max-width:980px;margin:0 auto;padding:36px 44px;}
+.header{border-bottom:2px solid #1a1a1a;padding-bottom:14px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;}
+.header h1{font-size:21px;font-weight:700;letter-spacing:-0.4px;}
+.header p{font-size:11px;color:#666;margin-top:2px;}
+.hr{text-align:right;font-size:10px;color:#888;line-height:1.8;}
+.st{font-size:9.5px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.07em;margin:20px 0 10px;padding-bottom:4px;border-bottom:0.5px solid #ddd;}
+.notice{background:#f0fdf4;border:0.5px solid #6ee7b7;border-radius:6px;padding:9px 13px;font-size:11px;color:#065f46;margin-bottom:14px;}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.m{background:#f8f7f4;border-radius:6px;padding:11px;border:0.5px solid #e5e3dc;}
+.ml{font-size:9.5px;color:#888;margin-bottom:3px;line-height:1.3;}
+.mv{font-size:18px;font-weight:700;color:#1a1a1a;}
+.mv.pos{color:#065f46;}.mv.neg{color:#991b1b;}.mv.blu{color:#1e3a8a;}
+.ms{font-size:8.5px;color:#bbb;margin-top:2px;}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:4px;}
+.pt{width:100%;border-collapse:collapse;font-size:10.5px;}
+.pt th{text-align:left;font-size:9.5px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.04em;padding:4px 7px;background:#f8f7f4;border-bottom:0.5px solid #ddd;}
+.pt td{padding:5px 7px;border-bottom:0.5px solid #f0ede8;color:#333;}
+.pt td:last-child{font-weight:600;text-align:right;color:#1a1a1a;}
+.pt tr:last-child td{border-bottom:none;}
+.pt tr.removed td{text-decoration:line-through;color:#bbb;}
+.cg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cl{font-size:9.5px;color:#666;font-weight:600;margin-bottom:5px;}
+.leg{display:flex;gap:10px;margin-bottom:5px;font-size:9.5px;color:#555;flex-wrap:wrap;}
+.ld{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:2px;vertical-align:middle;}
+.cc{position:relative;width:100%;}
+.ft{width:100%;border-collapse:collapse;font-size:10.5px;}
+.ft th{text-align:left;padding:7px 9px;background:#1a1a1a;color:#fff;font-size:9.5px;font-weight:700;}
+.ft td{padding:7px 9px;border-bottom:0.5px solid #ede9e0;color:#333;}
+.ft td.num{text-align:right;font-weight:600;}
+.ft td.pos{color:#065f46;}.ft td.neg{color:#991b1b;}
+.ft tr.tot td{background:#f0ede8;font-weight:700;}
+.mt{width:100%;border-collapse:collapse;font-size:10px;}
+.mt th{text-align:right;padding:4px 6px;background:#1a1a1a;color:#fff;font-size:9px;font-weight:700;}
+.mt th:first-child{text-align:left;}
+.mt td{padding:4px 6px;border-bottom:0.5px solid #f0ede8;text-align:right;}
+.mt td:first-child{text-align:left;font-weight:600;}
+.mt tr:nth-child(even) td{background:#fafaf8;}
+.mt td.pos{color:#065f46;font-weight:700;}.mt td.neg{color:#991b1b;font-weight:700;}
+.ph2 td{background:#f0fdf4!important;}.ph3 td{background:#f5f3ff!important;}
+.footer{margin-top:28px;padding-top:10px;border-top:0.5px solid #ddd;display:flex;justify-content:space-between;font-size:8.5px;color:#bbb;}
+.dv{height:0.5px;background:#ddd;margin:20px 0;}
+.pbtn{background:#1a1a1a;color:#fff;border:none;padding:8px 16px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:600;margin-bottom:18px;}
+.pbtn:hover{background:#333;}
+@media print{.pbtn{display:none;}.pb{page-break-before:always;}}
+</style>
+</head>
+<body>
+<div class="page">
+<button class="pbtn" onclick="window.print()">&#128438; PDF olarak kaydet</button>
+
+<div class="header">
+  <div>
+    <h1>Healphia</h1>
+    <p>Yatırım Projeksiyonu &amp; Kar/Zarar Analizi &middot; 36 Aylık Senaryo &middot; Personel Maliyeti Hariç</p>
+  </div>
+  <div class="hr">
+    <div>Tarih: <strong id="rdate"></strong></div>
+    <div>Hedef: 1.000 aktif terapist &middot; Komisyon %5</div>
+    <div>API $0,85/seans &middot; Kur <strong>45,37 &#8378;</strong></div>
+  </div>
+</div>
+
+<div class="notice">
+  &#10003; Personel maliyeti kaldırılmıştır. Dolar kuru <strong>45,37 &#8378;</strong> olarak güncellendi — API seans maliyeti &#8378;28&#39;den <strong>&#8378;38,56&#39;ya</strong> yükseldi. Aylık sabit taban &#8378;45.000&#39;dir (altyapı + pazarlama + diğer).
+</div>
+
+<div class="st">Model Parametreleri</div>
+<div class="pg">
+  <table class="pt">
+    <thead><tr><th>Gelir Parametresi</th><th>Değer</th></tr></thead>
+    <tbody>
+      <tr><td>Ortalama seans ücreti</td><td>&#8378;3.000</td></tr>
+      <tr><td>Komisyon oranı</td><td>%5</td></tr>
+      <tr><td>Terapist başına aylık seans</td><td>40</td></tr>
+      <tr><td>Danışan başına aylık seans</td><td>4</td></tr>
+      <tr><td>Terapist başına ort. danışan</td><td>10</td></tr>
+      <tr><td>Terapist başına aylık komisyon</td><td>&#8378;6.000</td></tr>
+    </tbody>
+  </table>
+  <table class="pt">
+    <thead><tr><th>Maliyet Parametresi</th><th>Değer</th></tr></thead>
+    <tbody>
+      <tr><td>API maliyeti (USD)</td><td>$0,85 / seans</td></tr>
+      <tr><td>Dolar kuru</td><td>45,37 &#8378;</td></tr>
+      <tr><td>API maliyeti (TL)</td><td>&#8378;38,56 / seans</td></tr>
+      <tr><td>Sabit altyapı (aylık)</td><td>&#8378;15.000</td></tr>
+      <tr class="removed"><td>Ekip maliyeti (kaldırıldı)</td><td>—</td></tr>
+      <tr><td>Pazarlama (aylık)</td><td>&#8378;20.000</td></tr>
+      <tr><td>Diğer giderler (aylık)</td><td>&#8378;10.000</td></tr>
+      <tr><td><strong>Toplam sabit taban (aylık)</strong></td><td><strong>&#8378;45.000</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="st">36. Ay Sonu — Temel Göstergeler</div>
+<div class="mg" id="kpi1"></div>
+<div class="mg" style="margin-top:8px;" id="kpi2"></div>
+
+<div class="st">Terapist Büyümesi &amp; Aylık Net Kar/Zarar</div>
+<div class="cg2">
+  <div>
+    <div class="cl">Terapist büyümesi</div>
+    <div class="leg"><span><span class="ld" style="background:#3b82f6;"></span>Aktif terapist</span></div>
+    <div class="cc" style="height:180px;"><canvas id="cG" role="img" aria-label="Terapist büyümesi"></canvas></div>
+  </div>
+  <div>
+    <div class="cl">Aylık net kar/zarar</div>
+    <div class="leg"><span><span class="ld" style="background:#10b981;"></span>Kâr</span><span><span class="ld" style="background:#ef4444;"></span>Zarar</span></div>
+    <div class="cc" style="height:180px;"><canvas id="cM" role="img" aria-label="Aylık net kar zarar"></canvas></div>
+  </div>
+</div>
+
+<div class="st">Aylık Gelir &amp; Maliyet</div>
+<div class="leg"><span><span class="ld" style="background:#10b981;"></span>Gelir</span><span><span class="ld" style="background:#ef4444;"></span>Maliyet</span></div>
+<div class="cc" style="height:180px;"><canvas id="cR" role="img" aria-label="Gelir maliyet karşılaştırması"></canvas></div>
+
+<div class="st">Kümülatif Kar/Zarar</div>
+<div class="leg"><span><span class="ld" style="background:#7c3aed;"></span>Kümülatif net pozisyon</span></div>
+<div class="cc" style="height:180px;"><canvas id="cC" role="img" aria-label="Kümülatif kar zarar"></canvas></div>
+
+<div class="st">Faz Bazlı Özet</div>
+<table class="ft" id="pT"></table>
+
+<div class="dv pb"></div>
+
+<div class="st">Ay Ay Detay Tablosu</div>
+<table class="mt" id="mT"></table>
+
+<div class="footer">
+  <span>Bu rapor model tahminlerine dayanmaktadır. Kur: 45,37 &#8378;/$ · Personel maliyeti dahil edilmemiştir.</span>
+  <span>Healphia &mdash; Gizli</span>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+document.getElementById('rdate').textContent = new Date().toLocaleDateString('tr-TR',{day:'2-digit',month:'long',year:'numeric'});
+
+var KUR = 45.37;
+var API_USD = 0.85;
+var API_TL = Math.round(API_USD * KUR * 100) / 100; // 38.5645 → 38.56
+
+function ts(a){if(a<=0)return 0;if(a<=12)return Math.round(150*Math.pow(a/12,1.8));else if(a<=24){var t=(a-12)/12;return Math.round(150+350*Math.pow(t,1.4));}else{var t=(a-24)/12;return Math.round(500+500*Math.pow(t,1.2));}}
+function fmt(n,sh){var abs=Math.abs(Math.round(n)),s;if(sh){s=abs>=1000000?(abs/1000000).toFixed(1)+'M':abs>=1000?(abs/1000).toFixed(0)+'K':''+abs;}else{s=abs.toLocaleString('tr-TR');}return(n<0?'-':'')+'\u20BA'+s;}
+
+var MO=[],LA=[],TR=[],GE=[],AP=[],TM=[],NK=[],KM=[],cum=0;
+for(var i=1;i<=36;i++){
+  MO.push(i); LA.push('Ay '+i);
+  var t=ts(i); TR.push(t);
+  var g=t*40*3000*0.05; GE.push(g);
+  var a=t*40*API_TL; AP.push(Math.round(a));
+  var tm=a+15000+20000+10000; TM.push(Math.round(tm));
+  var n=g-tm; NK.push(Math.round(n));
+  cum+=n; KM.push(Math.round(cum));
+}
+
+var be=NK.findIndex(function(n){return n>=0;})+1;
+var cb=KM.findIndex(function(k){return k>=0;})+1;
+
+function mkpi(arr,id){document.getElementById(id).innerHTML=arr.map(function(x){return'<div class="m"><div class="ml">'+x[0]+'</div><div class="mv '+x[2]+'">'+x[1]+'</div>'+(x[3]?'<div class="ms">'+x[3]+'</div>':'')+'</div>';}).join('');}
+mkpi([
+  ['Terapist (Ay 36)',TR[35].toLocaleString('tr-TR'),'','3 yıl hedefi'],
+  ['Aylık gelir (Ay 36)',fmt(GE[35],true),'pos',''],
+  ['Aylık maliyet (Ay 36)',fmt(TM[35],true),'neg','Personel hariç'],
+  ['Aylık net kâr (Ay 36)',fmt(NK[35],true),'pos',''],
+],'kpi1');
+mkpi([
+  ['Kümülatif K/Z (Ay 36)',fmt(KM[35],true),KM[35]>=0?'pos':'neg',''],
+  ['Aylık kara geçiş',be>0?'Ay '+be:'-','blu','İlk kârlı ay'],
+  ['Toplam kara geçiş',cb>0?'Ay '+cb:'36+ ay','blu','Yatırım geri dönüşü'],
+  ['3Y toplam gelir',fmt(GE.reduce(function(a,b){return a+b;},0),true),'pos',''],
+],'kpi2');
+
+function pd(s,e){var g=0,m=0;for(var i=s-1;i<e;i++){g+=GE[i];m+=TM[i];}return{g:g,m:m,n:g-m,max:TR[e-1],min:TR[s-1]};}
+var p1=pd(1,12),p2=pd(13,24),p3=pd(25,36);
+var tg=GE.reduce(function(a,b){return a+b;},0);
+var tm2=TM.reduce(function(a,b){return a+b;},0);
+var tn=tg-tm2;
+
+document.getElementById('pT').innerHTML='<thead><tr><th>Faz</th><th>Dönem</th><th>Terapist</th><th style="text-align:right">Toplam Gelir</th><th style="text-align:right">Toplam Maliyet</th><th style="text-align:right">Net K/Z</th></tr></thead><tbody>'+
+[['Faz 1 — Tohum','Ay 1-12','0 → '+p1.max,p1],['Faz 2 — Büyüme','Ay 13-24',p2.min+' → '+p2.max,p2],['Faz 3 — Olgunluk','Ay 25-36',p3.min+' → '+p3.max,p3]].map(function(r){
+  return'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="num pos">'+fmt(r[3].g)+'</td><td class="num neg">'+fmt(r[3].m)+'</td><td class="num '+(r[3].n>=0?'pos':'neg')+'">'+fmt(r[3].n)+'</td></tr>';
+}).join('')+
+'<tr class="tot"><td colspan="3"><strong>3 Yıl Toplam</strong></td><td class="num pos">'+fmt(tg)+'</td><td class="num neg">'+fmt(tm2)+'</td><td class="num '+(tn>=0?'pos':'neg')+'">'+fmt(tn)+'</td></tr></tbody>';
+
+document.getElementById('mT').innerHTML='<thead><tr><th style="text-align:left">Ay</th><th>Terapist</th><th>Gelir</th><th>API Maliyet</th><th>Toplam Maliyet</th><th>Net K/Z</th><th>Kümülatif</th></tr></thead><tbody>'+
+MO.map(function(mo,i){
+  var ph=mo<=12?'':mo<=24?'ph2':'ph3';
+  return'<tr class="'+ph+'"><td>Ay '+mo+'</td><td>'+TR[i].toLocaleString('tr-TR')+'</td><td class="pos">'+fmt(GE[i])+'</td><td>'+fmt(AP[i])+'</td><td class="neg">'+fmt(TM[i])+'</td><td class="'+(NK[i]>=0?'pos':'neg')+'">'+fmt(NK[i])+'</td><td class="'+(KM[i]>=0?'pos':'neg')+'">'+fmt(KM[i])+'</td></tr>';
+}).join('')+'</tbody>';
+
+var B={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:8},autoSkip:true,maxTicksLimit:12},grid:{display:false}},y:{ticks:{font:{size:8},callback:function(v){return fmt(v,true);}}}}};
+var BC={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:8},autoSkip:true,maxTicksLimit:12},grid:{display:false}},y:{ticks:{font:{size:8},callback:function(v){return v.toLocaleString('tr-TR');}}}}};
+
+new Chart(document.getElementById('cG'),{type:'line',data:{labels:LA,datasets:[{data:TR,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.08)',fill:true,tension:0.4,pointRadius:0}]},options:BC});
+new Chart(document.getElementById('cM'),{type:'bar',data:{labels:LA,datasets:[{data:NK,backgroundColor:NK.map(function(n){return n>=0?'#10b981':'#ef4444';})}]},options:B});
+new Chart(document.getElementById('cR'),{type:'line',data:{labels:LA,datasets:[{data:GE,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.07)',fill:true,tension:0.4,pointRadius:0},{data:TM,borderColor:'#ef4444',backgroundColor:'rgba(239,68,68,0.05)',fill:true,tension:0.4,pointRadius:0,borderDash:[5,3]}]},options:B});
+new Chart(document.getElementById('cC'),{type:'line',data:{labels:LA,datasets:[{data:KM,borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,0.07)',fill:true,tension:0.4,pointRadius:0}]},options:B});
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  /* Tema (ek 1) — deep navy + indigo/violet accent */
+  --bg-primary: #070b16;
+  --bg-surface: #0a1023;
+  --bg-elevated: #0d1730;
+
+  --teal: #3b82f6; /* mavi ton (primary accent) */
+  --teal-dark: #2563eb;
+  --teal-light: #60a5fa;
+
+  --mint: #7c3aed; /* indigo/violet accent */
+  --mint-glow: rgba(124, 58, 237, 0.18);
+  --teal-glow: rgba(59, 130, 246, 0.14);
+
+  --text-primary: #e6ebff;
+  --text-muted: rgba(230, 235, 255, 0.72);
+  --text-dim: rgba(230, 235, 255, 0.45);
+
+  --border: rgba(96, 165, 250, 0.18);
+  --border-hover: rgba(124, 58, 237, 0.35);
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --green: #10b981;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-teal-light: var(--teal-light);
+  --color-mint: var(--mint);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+
+  --color-red: var(--red);
+  --color-amber: var(--amber);
+  --color-green: var(--green);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.28);
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+.font-body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+.font-serif {
+  font-family: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
+}
+
+/* Sayfa geneli — hafif teknolojik arka plan */
+.tech-grid {
+  opacity: 0.11;
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.35) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 20%, transparent 72%);
+}
+
+.tech-dots {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(124, 58, 237, 0.35) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 10%, transparent 68%);
+}
+
+.tech-scan {
+  opacity: 0.04;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(96, 165, 250, 0.5) 48%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  animation: tech-scan 14s ease-in-out infinite;
+}
+
+@keyframes tech-grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+@keyframes tech-dots-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes tech-scan {
+  0% {
+    background-position: 0 -120%;
+  }
+  100% {
+    background-position: 0 120%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech-grid {
+    animation: tech-grid-drift 90s linear infinite;
+  }
+
+  .tech-dots {
+    animation: tech-dots-pulse 12s ease-in-out infinite;
+  }
+}
+
